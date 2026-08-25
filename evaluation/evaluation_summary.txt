@@ -1,0 +1,51 @@
+======================================================================
+EVALUATION SUMMARY
+FUZZY vs MACHINE LEARNING vs HYBRID
+======================================================================
+
+1. STATIC ACCURACY (terhadap Fuzzy sebagai ground truth)
+----------------------------------------------------------------------
+
+Machine Learning
+  Motor  MAE=61.0542  RMSE=68.3180  R2=0.1241
+  Fan    MAE=47.8835  RMSE=55.6611  R2=0.5653
+
+Hybrid
+  Motor  MAE=51.6550  RMSE=56.7350  R2=0.3960
+  Fan    MAE=42.5200  RMSE=47.9563  R2=0.6773
+
+
+2. DYNAMIC RESPONSE (replay RPM riil + cooldown)
+----------------------------------------------------------------------
+Metrik dihitung dari fase Cooldown (setelah RPM data riil
+berakhir di 0, motor benar-benar berhenti), sehingga aman
+dari ekstrapolasi RPM tinggi yang tidak realistis.
+
+Fuzzy
+  Rise Time          : 8350.00 s
+  Settling Time      : 13195.00 s
+  Overshoot          : 0.00 %
+  Steady State Error : -5.321 °C
+
+Machine Learning
+  Rise Time          : 7600.00 s
+  Settling Time      : 12445.00 s
+  Overshoot          : 0.00 %
+  Steady State Error : -6.833 °C
+
+Hybrid
+  Rise Time          : 7850.00 s
+  Settling Time      : 12795.00 s
+  Overshoot          : 0.00 %
+  Steady State Error : -6.345 °C
+
+======================================================================
+CATATAN:
+1. Fan PWM->RPM memakai asumsi aktuator linear ideal
+   (0-255 -> 0-FanConfig.MAX_RPM), bukan hasil regresi
+   data pendinginan.xlsx (variasi PWM data asli terlalu
+   sempit untuk regresi yang valid).
+2. Fase Replay memakai RPM riil dari motor_test (data
+   yang sama untuk validasi model termal, R2=0.77).
+   Fase Cooldown melanjutkan RPM=0 sesuai kondisi nyata
+   di akhir data (motor berhenti), bukan asumsi baru.

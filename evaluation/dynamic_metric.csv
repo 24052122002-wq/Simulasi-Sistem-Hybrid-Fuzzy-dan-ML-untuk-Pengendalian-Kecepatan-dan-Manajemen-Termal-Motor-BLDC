@@ -1,0 +1,4 @@
+Method,RiseTime,SettlingTime,Overshoot,SteadyStateError
+Fuzzy,8350.0,13195.0,0.0,-5.321269621890636
+Machine Learning,7600.0,12445.0,0.0,-6.833331597723955
+Hybrid,7850.0,12795.0,0.0,-6.345383242282484
