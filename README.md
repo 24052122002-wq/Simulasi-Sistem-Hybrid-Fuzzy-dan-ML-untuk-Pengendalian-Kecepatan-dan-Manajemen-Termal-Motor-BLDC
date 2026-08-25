@@ -1,0 +1,1 @@
+# Simulasi-Sistem-Hybrid-Fuzzy-dan-ML-untuk-Pengendalian-Kecepatan-dan-Manajemen-Termal-Motor-BLDC
